@@ -1,4 +1,3 @@
-
 :root {
     --primary-color: #e0f7e9; /* Light green */
     --secondary-color: #000000; /* Black */
@@ -293,7 +292,7 @@ nav ul li a:hover {
     display: block;
 }
 
-/* Services Section */
+/* Services Section - Fixed Text Visibility */
 .services {
     background-color: var(--primary-color);
 }
@@ -311,6 +310,64 @@ nav ul li a:hover {
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
     transition: transform 0.3s;
     text-align: center;
+    position: relative;
+    overflow: hidden;
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Service card background images with improved visibility */
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-size: cover;
+    background-position: center;
+    filter: blur(1px);
+    opacity: 0.5; /* Reduced opacity for better text visibility */
+    z-index: 0;
+}
+
+/* Individual service card background images */
+.service-card:nth-child(1)::before {
+    background-image: url(../Services/Waterproofing.png);
+}
+
+.service-card:nth-child(2)::before {
+    background-image: url(../Services/Adhesives.png);
+}
+
+.service-card:nth-child(3)::before {
+    background-image: url(../Services/Admixtures.png);
+}
+
+.service-card:nth-child(4)::before {
+    background-image: url(../Services/Protective\ Coatings.png);
+}
+
+.service-card:nth-child(5)::before {
+    background-image: url(../Services/Floor\ Coatings.png);
+}
+
+.service-card:nth-child(6)::before {
+    background-image: url(../Services/Concrete\ Repair.png);
+}
+
+.service-card:nth-child(7)::before {
+    background-image: url(../Services/Sealants.png);
+}
+
+.service-card:nth-child(8)::before {
+    background-image: url(../Services/Grout.png);
+}
+
+.service-card:nth-child(9)::before {
+    background-image: url(../Services/Membranes.png);
 }
 
 .service-card:hover {
@@ -328,12 +385,25 @@ nav ul li a:hover {
     margin: 0 auto 20px;
     font-size: 30px;
     color: var(--accent-color);
+    position: relative;
+    z-index: 1;
 }
 
 .service-card h3 {
     font-size: 22px;
     margin-bottom: 15px;
-    color: var(--secondary-color);
+    color: var(--secondary-color); /* Changed to dark color for better visibility */
+    position: relative;
+    z-index: 1;
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8); /* Added text shadow for contrast */
+}
+
+.service-card p {
+    position: relative;
+    z-index: 1;
+    color: var(--text-color); /* Changed to dark color for better visibility */
+    text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.8); /* Added text shadow for contrast */
+    font-weight: 500; /* Slightly bolder text */
 }
 
 /* Partners Section */
@@ -539,7 +609,7 @@ nav ul li a:hover {
     background: rgba(0, 0, 0, 0.7);
     color: white;
     padding: 20px;
-    transform: translateY(100%); 
+    /* transform: translateY(100%);  */
     transition: transform 0.3s;
 }
 
@@ -874,6 +944,32 @@ footer {
 
 .footer-col ul li a:hover {
     color: var(--accent-color);
+    
+}
+
+/* Social Links - Changed to Green */
+.social-links {
+    display: flex;
+    gap: 15px;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    color: var(--accent-color); /* Green color */
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-3px);
 }
 
 .copyright {
